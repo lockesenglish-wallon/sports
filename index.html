@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Sport & Society Quiz</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f4f4f4;
+      padding: 20px;
+      max-width: 900px;
+      margin: auto;
+    }
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+    .intro {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .intro img {
+      max-width: 100px;
+      margin: 10px;
+    }
+    .question {
+      background: #fff;
+      padding: 15px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.1);
+    }
+    .question p {
+      font-weight: bold;
+    }
+    label {
+      display: block;
+      margin: 5px 0;
+    }
+    .wrong {
+      color: red;
+      font-weight: bold;
+    }
+    .result {
+      font-size: 1.2em;
+      font-weight: bold;
+      margin-top: 20px;
+      text-align: center;
+    }
+    button {
+      padding: 10px 20px;
+      margin: 10px 5px;
+      font-size: 1em;
+      cursor: pointer;
+    }
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 9999;
+    }
+  </style>
+</head>
+<body>
+  <h1>🏅 Sport & Society Quiz</h1>
+  <div class="intro">
+    <p>Test your knowledge of sports vocabulary and grammar!</p>
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Soccerball.svg/1200px-Soccerball.svg.png" alt="Soccer Ball" />
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Gold_medal_icon.svg/1024px-Gold_medal_icon.svg.png" alt="Medal" />
+  </div>
+
+  <canvas id="fireworks"></canvas>
+  <div id="quiz"></div>
+  <div style="text-align:center;">
+    <button onclick="submitQuiz()">Submit Answers</button>
+    <button onclick="loadQuiz()">Start Again</button>
+  </div>
+  <div class="result" id="result"></div>
+
+  <audio id="correctSound" src="https://actions.google.com/sounds/v1/cartoon/clang_and_wobble.ogg"></audio>
+  <audio id="wrongSound" src="https://actions.google.com/sounds/v1/cartoon/wood_plank_flicks.ogg"></audio>
+
+  <script>
+    const questions = [
+  {q: "What is the role of a referee?", opts: ["To score goals", "To enforce the rules", "To coach the team", "To cheer players"], ans: 1},
+  {q: "Which word means neither team wins nor loses?", opts: ["Victory", "Draw", "Foul", "Challenge"], ans: 1},
+  {q: "‘You must not kick other players’ means…", opts: ["You can", "You must", "You must not", "You should"], ans: 2},
+  {q: "Comparative form of 'fast'?", opts: ["Faster", "Fastest", "Fastly", "More fast"], ans: 0},
+  {q: "Superlative form of 'strong'?", opts: ["Stronger", "Strongest", "More strong", "Most strong"], ans: 1},
+  {q: "Coach is…", opts: ["Fan", "Trainer", "Referee", "Player"], ans: 1},
+  {q: "Healthy means…", opts: ["Good condition", "Winning", "Fast", "Following rules"], ans: 0},
+  {q: "Group of players working together?", opts: ["Team", "Referee", "Fan", "Coach"], ans: 0},
+  {q: "Which is a modal verb?", opts: ["Run", "Should", "Victory", "Fast"], ans: 1},
+  {q: "Fans do this to support their team", opts: ["Cheer", "Rule", "Coach", "Injure"], ans: 0},
+  {q: "Object given to winners?", opts: ["Medal", "Ball", "Whistle", "Club"], ans: 0},
+  {q: "Opposite of win?", opts: ["Lose", "Draw", "Score", "Goal"], ans: 0},
+  {q: "Large place where matches are played?", opts: ["Stadium", "League", "Club", "Tournament"], ans: 0},
+  {q: "Past of 'win'?", opts: ["Wins", "Winning", "Won", "Win"], ans: 2},
+  {q: "Working together as a group is…", opts: ["Teamwork", "Competition", "Foul", "Rivalry"], ans: 0},
+  {q: "Desire to achieve something is…", opts: ["Motivation", "Referee", "Goal", "Medal"], ans: 0},
+  {q: "Competition between two teams is called…", opts: ["Match", "Coach", "Fan", "Club"], ans: 0},
+  {q: "Breaking the rules is a…", opts: ["Foul", "Victory", "Record", "Strategy"], ans: 0},
+  {q: "Plan for winning is a…", opts: ["Strategy", "Referee", "Score", "League"], ans: 0},
+  {q: "She broke the world…", opts: ["Record", "Goal", "Foul", "Team"], ans: 0},
+  {q: "A sports club belongs to a…", opts: ["League", "Fan", "Coach", "Whistle"], ans: 0},
+  {q: "Event to decide champion is…", opts: ["Tournament", "Stadium", "Foul", "Club"], ans: 0},
+  {q: "Person who watches the match is a…", opts: ["Fan", "Player", "Referee", "Coach"], ans: 0},
+  {q: "Sport you do for fun is a…", opts: ["Hobby", "League", "Record", "Goal"], ans: 0},
+  {q: "Being ___ is good for health", opts: ["Fit", "Injury", "Fan", "Club"], ans: 0},
+  {q: "Opponent in sport is a…", opts: ["Rival", "Fan", "Coach", "Club"], ans: 0},
+  {q: "Effort + practice = …", opts: ["Success", "Loss", "Draw", "Foul"], ans: 0},
+  {q: "Injured player suffers an…", opts: ["Injury", "Effort", "Victory", "Record"],
+  </script>
+</body>
+</html>
